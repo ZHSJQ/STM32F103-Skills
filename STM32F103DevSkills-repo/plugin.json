@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "stm32f1-dev-skills",
+  "version": "0.2.0",
+  "description": "通过 STM32CubeMX、arm-none-eabi-gcc、CMake/Ninja、OpenOCD 和 VS Code 完成 STM32F103C8T6 的环境、工程、配置、固件、构建、烧录与调试。",
+  "author": {
+    "name": "STM32F103DevSkills contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "stm32f103",
+    "stm32f1",
+    "cubemx",
+    "hal1",
+    "vscode",
+    "freertos",
+    "openocd"
+  ],
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "STM32F103DevSkills",
+        "shortDescription": "面向 STM32F103C8T6 + CubeMX + VS Code 的七项开发技能",
+        "longDescription": "使用传统 CubeMX、HAL1、CMake/Make、OpenOCD 与 VS Code 完成 F103 开发，覆盖裸机与 FreeRTOS，提供外设参数、代码、烧录与故障处理指导。",
+        "developerName": "STM32F103DevSkills contributors",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ]
+      }
+    }
+  }
+}

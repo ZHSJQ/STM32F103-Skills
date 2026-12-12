@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "cmake: configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--preset", "Debug"],
+      "problemMatcher": []
+    },
+    {
+      "label": "build (cmake)",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "Debug", "-j"],
+      "dependsOn": "cmake: configure",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "build (make)",
+      "type": "shell",
+      "command": "make",
+      "args": ["-j8"],
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "flash (ST-Link)",
+      "type": "shell",
+      "command": "STM32_Programmer_CLI",
+      "args": [
+        "-c", "port=SWD", "freq=4000",
+        "-w", "build/Debug/${workspaceFolderBasename}.elf",
+        "-v", "-rst"
+      ],
+      "dependsOn": "build (cmake)",
+      "problemMatcher": []
+    },
+    {
+      "label": "clean",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "Debug", "--target", "clean"],
+      "problemMatcher": []
+    }
+  ]
+}
